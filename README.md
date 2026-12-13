@@ -20,13 +20,15 @@ documentation anywhere, not only on GitHub Pages, and allow for more degrees
 of freedom in how versions are deployed and served. All `mike` commands stay
 the same. Limitations:
 
-1. Installation must happen from GitHub – this fork won't be published on PyPI.
+1. This fork is published on PyPI as `zensical-mike`, as it can't use the
+   `mike` name. The command and the Python module are still called `mike`, so
+   don't install it alongside the original `mike` package.
 2. This fork is based on mike 2.2.0 - we provide bug fixes, but no new features.
 
 ## Installation
 
 ```
-pip install git+https://github.com/squidfunk/mike.git
+pip install zensical-mike
 ```
 
 ## Usage

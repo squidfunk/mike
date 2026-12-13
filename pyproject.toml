@@ -3,7 +3,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [project]
-name = "mike"
+name = "zensical-mike"
 dynamic = ["version"]
 description = "Manage multiple versions of your Zensical-powered documentation"
 readme = {file = "README.md", content-type = "text/markdown"}
@@ -38,7 +38,9 @@ dev = ["ruff", "shtab"]
 mike = "mike.driver:main"
 
 [project.urls]
-Homepage = "https://github.com/jimporter/mike"
+Homepage = "https://github.com/squidfunk/mike"
+Source = "https://github.com/squidfunk/mike"
+Upstream = "https://github.com/jimporter/mike"
 
 [tool.hatch.version]
 source = "code"
