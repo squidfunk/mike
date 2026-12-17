@@ -25,9 +25,48 @@ the same. Limitations:
 
 ## Installation
 
+Download a wheel from a specific [GitHub release](https://github.com/squidfunk/mike/releases).
+Wheels install without Git or a source build:
+
+```sh
+pip install "mike @ https://github.com/squidfunk/mike/releases/download/<tag>/<wheel-filename>"
 ```
-pip install git+https://github.com/squidfunk/mike.git
+
+Replace `<tag>` and `<wheel-filename>` with the release tag and its wheel asset.
+Use a versioned release URL when pinning dependencies.
+
+Each wheel release includes `SHA256SUMS` and a GitHub build provenance attestation.
+To download and verify a release before installing it:
+
+```sh
+gh release download '<tag>' --repo squidfunk/mike --pattern '*.whl' --pattern SHA256SUMS
+sha256sum --check SHA256SUMS
+gh attestation verify ./mike-*.whl --repo squidfunk/mike \
+  --signer-workflow squidfunk/mike/.github/workflows/release.yml \
+  --source-ref 'refs/tags/<tag>'
+pip install ./mike-*.whl
 ```
+
+For `pip install --require-hashes`, use the wheel URL in your requirements file
+with `--hash=sha256:<digest>` from `SHA256SUMS`. All transitive dependencies must
+also be pinned and hashed. GitHub attestations are verified separately; pip does
+not verify them during installation.
+
+Older releases may only contain source archives. To install from source, pin a
+tag or commit instead of the default branch:
+
+```sh
+pip install 'git+https://github.com/squidfunk/mike.git@2.2.0+zensical-0.1.0'
+```
+
+## Releasing
+
+Set `version` in `mike/app_version.py`, then push a matching tag of the form
+`2.2.0+zensical-<version>`. The release workflow builds and tests a universal
+Python wheel, generates its SHA-256 checksum and build provenance attestation,
+and uploads the assets to a GitHub release. New releases are created as drafts
+and published after the assets have been uploaded. Existing assets are never
+overwritten. Packages are not uploaded to PyPI.
 
 ## Usage
 
